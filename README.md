@@ -1,47 +1,55 @@
-# ⚡ Sourav Ram Mani — Portfolio & Systems Architecture Hub
+# Sourav Ram Mani — Portfolio
 
-A modern, high-performance developer portfolio engineered with **Next.js**, **Tailwind CSS**, and **Framer Motion**. Designed with an editorial aesthetic, interactive graph simulations, and a modular component architecture.
+A fast, accessible developer portfolio built with **Next.js**, **Tailwind CSS** and **Framer Motion**, with an editorial look, an interactive graph background and a data-driven component architecture.
 
-🔗 **Live Demo:** [View Live Portfolio](https://portfolio-mu-blue-25.vercel.app/) 
+🔗 **Live:** [portfolio-mu-blue-25.vercel.app](https://portfolio-mu-blue-25.vercel.app/)
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Tech stack
 
-- **Framework:** [Next.js](https://next.js5) (React Server & Client Components)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com)
-- **Animations:** [Framer Motion](https://www.framer.com/motion)
+- **Framework:** [Next.js](https://nextjs.org) (App Router, statically prerendered)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com)
+- **Animation:** [Framer Motion](https://motion.dev)
+- **Fonts:** Inter, Playfair Display and JetBrains Mono, self-hosted via `next/font`
 - **Icons:** `lucide-react`, `react-icons`
 - **Language:** TypeScript
 
----
+## Highlights
 
-## 📂 Project Structure (Modular Layout)
+- **Content lives in one file.** Every project, skill, certification and contact link is in [`lib/data.ts`](lib/data.ts); the components only render it.
+- **Responsive navigation.** A sticky header with a mobile menu, plus a scroll-synced side rail on desktop.
+- **Accessible.** Skip link, visible focus rings, semantic lists and landmarks, `aria-current` on the active section, and full support for the OS "reduce motion" setting.
+- **Efficient background.** The graph canvas renders at device pixel ratio, uses fewer nodes on small screens and pauses when the tab is hidden.
+- **SEO ready.** Open Graph and Twitter metadata, theme colour and canonical base URL.
 
-The project follows a clean modular design pattern, separating UI primitives from page sections for easy maintenance and updates:
+## Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
+```
+
+## Project structure
 
 ```text
-my-portfolio/
-├── app/
-│   ├── favicon.ico
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx                # Central orchestrator rendering section components
-├── components/
-│   ├── sections/               # Modularized portfolio sections
-│   │   ├── AboutSection.tsx
-│   │   ├── ArsenalSection.tsx
-│   │   ├── BackgroundSection.tsx
-│   │   ├── ContactSection.tsx
-│   │   ├── IntroSection.tsx
-│   │   └── WorkSection.tsx
-│   └── ui/                     # Reusable design system components
-│       ├── HeroGraph.tsx
-│       ├── InteractiveGraphCanvas.tsx
-│       ├── MagneticButton.tsx
-│       ├── MarqueeBanner.tsx
-│       ├── Reveal.tsx
-│       ├── SideRail.tsx
-│       └── SpotlightCard.tsx
-├── public/
-└── README.md
+app/
+├── globals.css            # Theme tokens, type roles, focus and reduced-motion styles
+├── layout.tsx             # Fonts, metadata, providers
+└── page.tsx               # Page composition
+components/
+├── Providers.tsx          # Client providers (MotionConfig)
+├── sections/              # Intro, About, Work, Arsenal, Background, Contact
+└── ui/                    # SiteHeader, SideRail, SectionHeading, SpotlightCard, Tag,
+                           # Reveal, MagneticButton, MarqueeBanner, InteractiveGraphCanvas
+lib/
+├── data.ts                # All portfolio content
+├── useActiveSection.ts    # Scroll-spy hook shared by both navigations
+└── utils.ts               # cn() class-name helper
+```
+
+## Updating content
+
+Edit [`lib/data.ts`](lib/data.ts). To add a project, append an object to `projects`; it appears in the Work section automatically. Leave `repo` out to hide its source link.

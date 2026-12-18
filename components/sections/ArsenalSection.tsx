@@ -1,108 +1,47 @@
 // components/sections/ArsenalSection.tsx
-"use client";
-
+import { Brain, Code2, Database, Layout, Server } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Tag } from "@/components/ui/Tag";
+import { skillGroups } from "@/lib/data";
+
+const icons = [Code2, Layout, Server, Brain, Database];
 
 export function ArsenalSection() {
   return (
-    <section id="arsenal" className="py-32 border-t border-white/10 w-full flex flex-col items-center">
-      <Reveal>
-        <div className="flex items-center justify-center gap-3 text-xs font-mono-tech uppercase tracking-[0.2em] text-zinc-400 mb-6">
-          <span className="w-6 h-px bg-zinc-600" />
-          03 — Arsenal
-          <span className="w-6 h-px bg-zinc-600" />
-        </div>
-      </Reveal>
+    <section id="arsenal" className="w-full border-t border-white/10 py-24 md:py-32">
+      <SectionHeading
+        index="03"
+        label="Arsenal"
+        title="Technologies &"
+        accent="stack depth."
+        description="Languages, frameworks and infrastructure I use to ship real systems, from parsers and agents to dashboards."
+      />
 
-      <Reveal delay={0.1}>
-        <h2 className="text-3xl md:text-5xl font-editorial font-normal tracking-tight text-white mb-4 leading-[1.2]">
-          Technologies & <span className="italic font-light text-zinc-300">stack depth.</span>
-        </h2>
-      </Reveal>
-
-      <Reveal delay={0.2}>
-        <p className="text-zinc-400 text-sm max-w-lg mb-20 font-editorial italic">
-          Core languages, frontend/backend frameworks, and machine learning infrastructure deployed for production applications.
-        </p>
-      </Reveal>
-      
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 w-full text-left">
-        
-        <Reveal delay={0.1}>
-          <div className="relative pl-5 border-l border-white/10 space-y-4">
-            <div className="absolute left-[-27px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 ring-4 ring-amber-500/20" />
-            <h3 className="text-base font-semibold text-white mb-4">Languages</h3>
-            <div className="space-y-3">
-              {["JavaScript (ES6+)", "Python", "C++", "C"].map((tech) => (
-                <div key={tech} className="flex flex-col gap-0.5 border-l border-white/10 pl-2.5">
-                  <span className="text-xs text-zinc-200 font-medium">{tech}</span>
-                  <span className="text-[10px] font-mono-tech text-teal-400">Core</span>
+      <div className="grid w-full gap-4 text-left sm:grid-cols-2 lg:grid-cols-6">
+        {skillGroups.map((group, i) => {
+          const Icon = icons[i % icons.length];
+          const accent = i % 2 === 0 ? "text-amber-500" : "text-teal-400";
+          return (
+            <Reveal
+              key={group.title}
+              delay={0.05 * i}
+              className={i < 3 ? "h-full lg:col-span-2" : "h-full sm:last:col-span-2 lg:col-span-3 lg:last:col-span-3"}
+            >
+              <div className="h-full rounded-2xl border border-white/10 bg-zinc-900/40 p-6 backdrop-blur-sm transition-colors hover:border-white/20">
+                <div className="mb-5 flex items-center gap-3">
+                  <Icon size={18} className={accent} aria-hidden />
+                  <h3 className="text-base font-semibold text-white">{group.title}</h3>
                 </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <div className="relative pl-5 border-l border-white/10 space-y-4">
-            <div className="absolute left-[-27px] top-1.5 w-3.5 h-3.5 rounded-full bg-teal-400 ring-4 ring-teal-400/20" />
-            <h3 className="text-base font-semibold text-white mb-4">Frontend</h3>
-            <div className="space-y-3">
-              {["React.js", "Next.js", "Tailwind CSS", "Redux"].map((tech) => (
-                <div key={tech} className="flex flex-col gap-0.5 border-l border-white/10 pl-2.5">
-                  <span className="text-xs text-zinc-200 font-medium">{tech}</span>
-                  <span className="text-[10px] font-mono-tech text-teal-400">UI</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.3}>
-          <div className="relative pl-5 border-l border-white/10 space-y-4">
-            <div className="absolute left-[-27px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 ring-4 ring-amber-500/20" />
-            <h3 className="text-base font-semibold text-white mb-4">Backend</h3>
-            <div className="space-y-3">
-              {["Node.js", "FastAPI", "Express.js", "REST", "JWT"].map((tech) => (
-                <div key={tech} className="flex flex-col gap-0.5 border-l border-white/10 pl-2.5">
-                  <span className="text-xs text-zinc-200 font-medium">{tech}</span>
-                  <span className="text-[10px] font-mono-tech text-teal-400">Server</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.4}>
-          <div className="relative pl-5 border-l border-white/10 space-y-4">
-            <div className="absolute left-[-27px] top-1.5 w-3.5 h-3.5 rounded-full bg-teal-400 ring-4 ring-teal-400/20" />
-            <h3 className="text-base font-semibold text-white mb-4">AI & ML</h3>
-            <div className="space-y-3">
-              {["PyTorch", "LLMs", "RAG", "Ollama", "Unsloth", "QLoRA"].map((tech) => (
-                <div key={tech} className="flex flex-col gap-0.5 border-l border-white/10 pl-2.5">
-                  <span className="text-xs text-zinc-200 font-medium">{tech}</span>
-                  <span className="text-[10px] font-mono-tech text-teal-400">Applied ML</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.5}>
-          <div className="relative pl-5 border-l border-white/10 space-y-4">
-            <div className="absolute left-[-27px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 ring-4 ring-amber-500/20" />
-            <h3 className="text-base font-semibold text-white mb-4">Data & Cloud</h3>
-            <div className="space-y-3">
-              {["PostgreSQL", "MongoDB", "Appwrite", "Git", "Vercel"].map((tech) => (
-                <div key={tech} className="flex flex-col gap-0.5 border-l border-white/10 pl-2.5">
-                  <span className="text-xs text-zinc-200 font-medium">{tech}</span>
-                  <span className="text-[10px] font-mono-tech text-teal-400">Database</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((tech) => (
+                    <Tag key={tech}>{tech}</Tag>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

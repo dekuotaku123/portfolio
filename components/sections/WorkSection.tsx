@@ -1,95 +1,93 @@
 // components/sections/WorkSection.tsx
-"use client";
-
+import { ArrowUpRight } from "lucide-react";
+import { FiGithub } from "react-icons/fi";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { Tag } from "@/components/ui/Tag";
+import { projects, type Project } from "@/lib/data";
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const glow = index % 2 === 0 ? "245,158,11" : "45,212,191";
+
+  return (
+    <SpotlightCard glow={glow} className="text-left">
+      <article className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+        <div className="flex flex-col">
+          <p className="mb-3 flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-widest">
+            <span className="text-amber-500">{String(index + 1).padStart(2, "0")}</span>
+            <span className="text-teal-300">{project.kicker}</span>
+          </p>
+          <h3 className="mb-3 text-2xl font-semibold tracking-tight text-white md:text-3xl">{project.name}</h3>
+          <p className="mb-6 text-sm leading-relaxed text-zinc-400">{project.summary}</p>
+
+          <ul className="mb-6 flex flex-wrap gap-2" aria-label="Tech stack">
+            {project.stack.map((tech) => (
+              <Tag key={tech}>{tech}</Tag>
+            ))}
+          </ul>
+
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-white transition-colors hover:border-teal-400 hover:text-teal-300"
+            >
+              <FiGithub size={14} aria-hidden />
+              View source
+              <ArrowUpRight
+                size={14}
+                aria-hidden
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+              <span className="sr-only">for {project.name} on GitHub</span>
+            </a>
+          )}
+        </div>
+
+        <ul className="space-y-4 border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+          {project.highlights.map((point) => (
+            <li key={point} className="flex gap-3 text-sm leading-relaxed text-zinc-300">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-400" aria-hidden />
+              {point}
+            </li>
+          ))}
+        </ul>
+      </article>
+    </SpotlightCard>
+  );
+}
 
 export function WorkSection() {
   return (
-    <section id="work" className="py-32 border-t border-white/10 w-full flex flex-col items-center">
-      <Reveal>
-        <div className="flex items-center justify-center gap-3 text-xs font-mono-tech uppercase tracking-[0.2em] text-zinc-400 mb-6">
-          <span className="w-6 h-px bg-zinc-600" />
-          02 — Work
-          <span className="w-6 h-px bg-zinc-600" />
-        </div>
-      </Reveal>
+    <section id="work" className="w-full border-t border-white/10 py-24 md:py-32">
+      <SectionHeading
+        index="02"
+        label="Work"
+        title="Systems that investigate,"
+        accent="map, test and review."
+        description="Selected engineering work: agentic investigation tools, static analysis, fine-tuned LLMs and autonomous browser-testing infrastructure."
+      />
 
-      <Reveal delay={0.1}>
-        <h2 className="text-3xl md:text-5xl font-editorial font-normal tracking-tight text-white mb-4 leading-[1.2]">
-          Systems that map, <span className="italic font-light text-zinc-300">test, and review.</span>
-        </h2>
-      </Reveal>
-
-      <Reveal delay={0.2}>
-        <p className="text-zinc-400 text-sm max-w-lg mb-20">
-          Selected engineering work focusing on developer tooling, static analysis parsers, fine-tuned LLMs, and autonomous browser-testing infrastructure.
-        </p>
-      </Reveal>
-      
-      <div className="flex flex-col gap-24 w-full max-w-3xl items-center text-center">
-        
-        {/* Project 1 */}
-        <Reveal delay={0.1} className="w-full">
-          <div className="flex flex-col items-center border-b border-white/10 pb-16">
-            <h3 className="text-2xl font-semibold text-white mb-2">
-              CodeImpact-Graph
-            </h3>
-            <p className="text-xs font-mono-tech text-zinc-400 mb-4">
-              Python • FastAPI • React Flow • Dagre • Ollama
-            </p>
-            <a href="https://github.com/dekuotaku123" target="_blank" rel="noopener noreferrer" className="text-xs font-mono-tech text-teal-400 hover:underline mb-8">
-              GitHub →
-            </a>
-            <div className="space-y-4 text-zinc-300 text-sm leading-relaxed max-w-2xl mx-auto">
-              <p>• Engineered a local-first static analysis tool using Python and React to recursively map repository dependencies into interactive Directed Acyclic Graphs (DAG), streamlining complex refactoring workflows.</p>
-              <p>• Designed a custom AST parser with stateful traversal to deterministically resolve OOP self. method references to their true class origins, eliminating orphaned nodes in the dependency tree.</p>
-              <p>• Optimized frontend rendering for massive codebases (1,000+ nodes) utilizing Dagre for headless layout routing and React Flow, featuring real-time node search and injected source-code inspection.</p>
-              <p>• Integrated local LLMs (Qwen 3) via Ollama for hallucination-free risk audits and contextual Q&A, engineering strict context-window throttling to prevent CUDA memory overruns on 6GB VRAM hardware.</p>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Project 2 */}
-        <Reveal delay={0.2} className="w-full">
-          <div className="flex flex-col items-center border-b border-white/10 pb-16">
-            <h3 className="text-2xl font-semibold text-white mb-2">
-              Style-Aligned Code Review Assistant
-            </h3>
-            <p className="text-xs font-mono-tech text-zinc-400 mb-4">
-              Qwen • QLoRA • DPO • Unsloth • PyTorch
-            </p>
-            <a href="https://github.com/dekuotaku123" target="_blank" rel="noopener noreferrer" className="text-xs font-mono-tech text-teal-400 hover:underline mb-8">
-              GitHub →
-            </a>
-            <div className="space-y-4 text-zinc-300 text-sm leading-relaxed max-w-2xl mx-auto">
-              <p>• Fine-tuned Qwen-4B using QLoRA and Unsloth to systematically enforce corporate style guides during code reviews.</p>
-              <p>• Implemented Direct Preference Optimization (DPO) on 1,500 preference triplets to align model tone and feedback style.</p>
-              <p>• Quantized the model to 4-bit GGUF format for low-latency local deployment.</p>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Project 3 */}
-        <Reveal delay={0.3} className="w-full">
-          <div className="flex flex-col items-center">
-            <h3 className="text-2xl font-semibold text-white mb-2">
-              AI Testing Automation Agent
-            </h3>
-            <p className="text-xs font-mono-tech text-zinc-400 mb-4">
-              Next.js • React • PostgreSQL • Browserbase
-            </p>
-            <a href="https://github.com/dekuotaku123" target="_blank" rel="noopener noreferrer" className="text-xs font-mono-tech text-teal-400 hover:underline mb-8">
-              GitHub →
-            </a>
-            <div className="space-y-4 text-zinc-300 text-sm leading-relaxed max-w-2xl mx-auto">
-              <p>• Built an AI QA platform that analyzes GitHub codebases to dynamically synthesize production-ready end-to-end test suites.</p>
-              <p>• Automated real cloud browser execution using the Browserbase SDK for reliable headless testing.</p>
-              <p>• Designed a scalable SaaS backend utilizing Clerk auth, Neon PostgreSQL, and Stripe webhooks.</p>
-            </div>
-          </div>
-        </Reveal>
-
+      <div className="flex w-full flex-col gap-6">
+        {projects.map((project, i) => (
+          <Reveal key={project.name} delay={0.05}>
+            <ProjectCard project={project} index={i} />
+          </Reveal>
+        ))}
       </div>
+
+      <Reveal className="mt-12 text-center">
+        <a
+          href="https://github.com/dekuotaku123?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-mono-tech text-xs uppercase tracking-widest text-zinc-400 transition-colors hover:text-teal-300"
+        >
+          More on GitHub <ArrowUpRight size={14} aria-hidden />
+        </a>
+      </Reveal>
     </section>
   );
 }

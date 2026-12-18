@@ -5,9 +5,17 @@ import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import { ReactNode, MouseEvent } from "react";
 import { cn } from "@/lib/utils";
 
-export function SpotlightCard({ children, className }: { children: ReactNode, className?: string }) {
+type SpotlightCardProps = {
+  children: ReactNode;
+  className?: string;
+  /** RGB triplet for the hover glow, e.g. "45,212,191". */
+  glow?: string;
+};
+
+export function SpotlightCard({ children, className, glow = "255,255,255" }: SpotlightCardProps) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+  const background = useMotionTemplate`radial-gradient(500px circle at ${mouseX}px ${mouseY}px, rgba(${glow},0.08), transparent 45%)`;
 
   function handleMouseMove({ currentTarget, clientX, clientY }: MouseEvent) {
     const { left, top } = currentTarget.getBoundingClientRect();
@@ -17,20 +25,16 @@ export function SpotlightCard({ children, className }: { children: ReactNode, cl
 
   return (
     <div
-      className={cn("group relative rounded-2xl bg-white/[0.03] border border-white/10 p-8 overflow-hidden transition-all duration-500 hover:border-white/20", className)}
+      className={cn(
+        "group relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/40 p-6 backdrop-blur-sm transition-colors duration-500 hover:border-white/20 md:p-8",
+        className,
+      )}
       onMouseMove={handleMouseMove}
     >
       <motion.div
+        aria-hidden
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              600px circle at ${mouseX}px ${mouseY}px,
-              rgba(255,255,255,0.08),
-              transparent 40%
-            )
-          `,
-        }}
+        style={{ background }}
       />
       <div className="relative z-10 h-full">{children}</div>
     </div>

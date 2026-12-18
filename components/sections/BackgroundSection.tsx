@@ -1,67 +1,54 @@
 // components/sections/BackgroundSection.tsx
-"use client";
-
+import { Award, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { certifications, education } from "@/lib/data";
 
 export function BackgroundSection() {
   return (
-    <section id="background" className="py-32 border-t border-white/10 w-full flex flex-col items-center">
-      <Reveal>
-        <div className="flex items-center justify-center gap-3 text-xs font-mono-tech uppercase tracking-[0.2em] text-zinc-400 mb-6">
-          <span className="w-6 h-px bg-zinc-600" />
-          04 — Background
-          <span className="w-6 h-px bg-zinc-600" />
-        </div>
-      </Reveal>
+    <section id="background" className="w-full border-t border-white/10 py-24 md:py-32">
+      <SectionHeading
+        index="04"
+        label="Background"
+        title="Academic roots &"
+        accent="certifications."
+        description="Formal computer science education, plus focused machine learning coursework from leading institutions."
+      />
 
-      <Reveal delay={0.1}>
-        <h2 className="text-3xl md:text-5xl font-editorial font-normal tracking-tight text-white mb-4 leading-[1.2]">
-          Academic roots & <span className="italic font-light text-zinc-300">certifications.</span>
-        </h2>
-      </Reveal>
-
-      <Reveal delay={0.2}>
-        <p className="text-zinc-400 text-sm max-w-lg mb-16">
-          Continuous learning through formal university education and advanced machine learning certifications from premier institutions.
-        </p>
-      </Reveal>
-      
-      <Reveal delay={0.1} className="w-full max-w-2xl text-left">
-        <div className="relative pl-6 ml-2 border-l border-white/10 space-y-12">
-          
-          <div className="relative">
-            <div className="absolute left-[-29px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 ring-4 ring-amber-500/20" />
-            <h3 className="text-lg font-semibold text-white mb-1">B.Tech in Computer Science</h3>
-            <p className="text-xs font-mono-tech text-teal-400 mb-3">University of Engineering and Management • 2023-2027</p>
-            <ul className="list-disc list-inside space-y-1 text-zinc-400 text-sm leading-relaxed pt-2">
-              <li>Data Structures & Algorithms Analysis</li>
-              <li>Software Methodology & Systems Programming</li>
-              <li>Database Management Systems</li>
-              <li>Artificial Intelligence & Machine Learning</li>
+      <div className="mx-auto grid max-w-4xl gap-4 text-left md:grid-cols-2">
+        <Reveal className="h-full">
+          <div className="h-full rounded-2xl border border-white/10 bg-zinc-900/40 p-6 backdrop-blur-sm md:p-8">
+            <GraduationCap className="mb-4 text-amber-500" size={22} aria-hidden />
+            <h3 className="mb-1 text-lg font-semibold text-white">{education.degree}</h3>
+            <p className="mb-1 text-sm text-zinc-300">{education.school}</p>
+            <p className="mb-6 font-mono-tech text-xs text-teal-400">{education.period}</p>
+            <p className="mb-3 font-mono-tech text-[11px] uppercase tracking-widest text-zinc-500">Key coursework</p>
+            <ul className="space-y-2">
+              {education.coursework.map((course) => (
+                <li key={course} className="flex gap-3 text-sm text-zinc-400">
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-amber-500" aria-hidden />
+                  {course}
+                </li>
+              ))}
             </ul>
           </div>
+        </Reveal>
 
-          <div className="relative">
-            <div className="absolute left-[-29px] top-1.5 w-3.5 h-3.5 rounded-full bg-teal-400 ring-4 ring-teal-400/20" />
-            <h3 className="text-lg font-semibold text-white mb-6">Certifications</h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-              {[
-                { name: "Introduction to Large Language Models", issuer: "NPTEL, IIT Delhi" },
-                { name: "Deep Learning", issuer: "NPTEL, IIT Ropar" },
-                { name: "Improving Deep Neural Networks", issuer: "DeepLearning.AI" },
-                { name: "The Web Developer Bootcamp", issuer: "Colt Steele" }
-              ].map((cert, cIdx) => (
-                <div key={cIdx} className="flex flex-col justify-between gap-1 border-l border-white/10 pl-4">
-                  <span className="text-xs text-zinc-200 font-medium">{cert.name}</span>
-                  <span className="text-[11px] font-mono-tech text-teal-400">{cert.issuer}</span>
-                </div>
+        <Reveal delay={0.1} className="h-full">
+          <div className="h-full rounded-2xl border border-white/10 bg-zinc-900/40 p-6 backdrop-blur-sm md:p-8">
+            <Award className="mb-4 text-teal-400" size={22} aria-hidden />
+            <h3 className="mb-6 text-lg font-semibold text-white">Certifications</h3>
+            <ul className="space-y-5">
+              {certifications.map((cert) => (
+                <li key={cert.name} className="border-l border-white/10 pl-4">
+                  <p className="text-sm font-medium text-zinc-200">{cert.name}</p>
+                  <p className="font-mono-tech text-[11px] text-teal-400">{cert.issuer}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }
