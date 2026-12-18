@@ -61,7 +61,19 @@ export const projects: Project[] = [
       "Deterministic verification grades every hypothesis against independent evidence; the model can never upgrade a verdict or invent evidence IDs.",
       "Prompt-injection resistant by design, with five recoverable fault scenarios and a live React dashboard streamed over SSE.",
     ],
-    stack: ["Python", "FastAPI", "LangGraph", "Ollama", "OpenTelemetry", "Prometheus", "React"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Ollama",
+      "OpenTelemetry",
+      "Prometheus",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "React",
+      "TypeScript",
+    ],
     repo: gh("opslens"),
   },
   {
@@ -75,7 +87,7 @@ export const projects: Project[] = [
       "Optionally verifies the migration in a disposable, least-privilege PostgreSQL sandbox with an allowlist-first statement policy.",
       "Every finding is labelled with how it is known, and expand-and-contract plans are recommended with rollback notes.",
     ],
-    stack: ["Python", "PostgreSQL", "SQLGlot", "LangGraph", "Ollama", "React"],
+    stack: ["Python", "PostgreSQL", "SQLGlot", "LangGraph", "Ollama", "Docker", "React", "TypeScript"],
     repo: gh("schemasentinel"),
   },
   {
@@ -88,7 +100,7 @@ export const projects: Project[] = [
       "Renders 1,000+ node graphs smoothly using Dagre for headless layout and React Flow, with live node search and source inspection.",
       "Local LLM risk audits and contextual Q&A via Ollama, with context-window throttling to fit 6 GB of VRAM.",
     ],
-    stack: ["Python", "FastAPI", "React Flow", "Dagre", "Ollama"],
+    stack: ["Python", "FastAPI", "React", "React Flow", "Dagre", "Ollama"],
     repo: gh("CodeImpact-Graph"),
   },
   {
@@ -101,7 +113,7 @@ export const projects: Project[] = [
       "Executes tests in real headless cloud browsers through the Browserbase SDK.",
       "SaaS backend with Clerk auth, Neon PostgreSQL and Stripe webhooks.",
     ],
-    stack: ["Next.js", "React", "PostgreSQL", "Browserbase", "Stripe"],
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Browserbase", "Stripe"],
     repo: gh("AI-Testing-Automation-Agent"),
   },
   {

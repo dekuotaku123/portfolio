@@ -4,7 +4,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { navItems, profile } from "@/lib/data";
+import { navItems } from "@/lib/data";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { cn } from "@/lib/utils";
 
@@ -28,11 +28,6 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const initials = profile.name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
-
   return (
     <header
       className={cn(
@@ -44,16 +39,7 @@ export function SiteHeader() {
             : "border-b border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-12">
-        <a href="#intro" className="group flex items-center gap-3" aria-label={`${profile.name}, back to top`}>
-          <span className="grid h-8 w-8 place-items-center rounded-full border border-white/15 font-editorial text-sm italic text-white transition-colors group-hover:border-amber-500/60">
-            {initials}
-          </span>
-          <span className="hidden font-mono-tech text-xs uppercase tracking-widest text-zinc-400 sm:inline">
-            {profile.name}
-          </span>
-        </a>
-
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-end px-6 md:px-12">
         <div className="flex items-center gap-2">
           <a
             href="#contact"

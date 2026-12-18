@@ -30,7 +30,7 @@ export function IntroSection() {
           <h1 className="mb-6 font-editorial text-5xl font-normal leading-[1.05] tracking-tight text-white sm:text-6xl md:text-8xl">
             {profile.firstName}
             <br />
-            <span className="bg-gradient-to-r from-zinc-200 via-zinc-400 to-zinc-200 bg-clip-text font-light italic text-transparent">
+            <span className="bg-gradient-to-r from-zinc-200 via-zinc-400 to-zinc-200 bg-clip-text pr-[0.12em] font-light italic text-transparent">
               {profile.lastName}
             </span>
           </h1>
