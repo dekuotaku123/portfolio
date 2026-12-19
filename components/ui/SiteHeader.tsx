@@ -33,10 +33,10 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         open
-          ? "border-b border-white/10 bg-zinc-950"
+          ? "bg-zinc-950"
           : scrolled
-            ? "border-b border-white/10 bg-zinc-950/80 backdrop-blur-md"
-            : "border-b border-transparent",
+            ? "bg-zinc-950/80 backdrop-blur-md"
+            : "",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-end px-6 md:px-12">
@@ -79,7 +79,7 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     aria-current={active === id ? "location" : undefined}
                     className={cn(
-                      "flex items-center gap-4 border-b border-white/5 py-3 font-mono-tech text-sm uppercase tracking-widest",
+                      "flex items-center gap-4 py-3 font-mono-tech text-sm uppercase tracking-widest",
                       active === id ? "text-white" : "text-zinc-400",
                     )}
                   >

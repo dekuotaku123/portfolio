@@ -44,7 +44,7 @@ export function InteractiveGraphCanvas() {
     resize();
 
     // Fewer nodes on small screens: the edge check is O(n²).
-    const count = width < 768 ? 18 : 32;
+    const count = width < 768 ? 36 : 72;
     const nodes: GraphNode[] = Array.from({ length: count }, () => ({
       x: EDGE_PADDING + Math.random() * (width - EDGE_PADDING * 2),
       y: EDGE_PADDING + Math.random() * (height - EDGE_PADDING * 2),

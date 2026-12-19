@@ -22,10 +22,6 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(45, 212, 191, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(245, 158, 11, 0.05) 0%, transparent 60%);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -62,4 +58,69 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Hairlines that only exist on hover: a top line draws in from the left and a
+   bottom line from the right, in the site's teal-to-amber accent. */
+.hover-line {
+  position: relative;
+}
+
+.hover-line::before,
+.hover-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(45, 212, 191, 0.7) 25%,
+    rgba(245, 158, 11, 0.55) 75%,
+    transparent
+  );
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease;
+}
+
+.hover-line::before {
+  top: 0;
+  transform-origin: left;
+}
+
+.hover-line::after {
+  bottom: 0;
+  transform-origin: right;
+}
+
+.hover-line:hover::before,
+.hover-line:hover::after,
+.hover-line:focus-within::before,
+.hover-line:focus-within::after,
+.hover-line[aria-pressed="true"]::before,
+.hover-line[aria-pressed="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Underline that draws in under a text link on hover. */
+.hover-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition:
+    background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.hover-underline:hover,
+.hover-underline:focus-visible {
+  background-position: 0% 100%;
+  background-size: 100% 1px;
 }

@@ -43,13 +43,13 @@ export function AboutSection() {
         </Reveal>
       </div>
 
-      <ul className="mx-auto mt-16 grid max-w-4xl gap-4 text-left md:grid-cols-3">
+      <ul className="mx-auto mt-16 grid max-w-4xl gap-2 text-left md:grid-cols-3 md:gap-6">
         {principles.map(({ icon: Icon, title, body }, i) => (
           <Reveal
             as="li"
             key={title}
             delay={0.1 * (i + 1)}
-            className="h-full rounded-2xl border border-white/10 bg-zinc-900/40 p-6 backdrop-blur-sm"
+            className="hover-line h-full py-8 md:px-4"
           >
             <Icon className="mb-4 text-amber-500" size={20} aria-hidden />
             <h3 className="mb-2 text-sm font-semibold text-white">{title}</h3>

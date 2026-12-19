@@ -6,7 +6,7 @@ import { certifications, education } from "@/lib/data";
 
 export function BackgroundSection() {
   return (
-    <section id="background" className="w-full border-t border-white/10 py-24 md:py-32">
+    <section id="background" className="w-full py-24 md:py-32">
       <SectionHeading
         index="04"
         label="Background"
@@ -15,9 +15,9 @@ export function BackgroundSection() {
         description="Formal computer science education, plus focused machine learning coursework from leading institutions."
       />
 
-      <div className="mx-auto grid max-w-4xl gap-4 text-left md:grid-cols-2">
+      <div className="mx-auto grid max-w-4xl gap-4 text-left md:grid-cols-2 md:gap-10">
         <Reveal className="h-full">
-          <div className="h-full rounded-2xl border border-white/10 bg-zinc-900/40 p-6 backdrop-blur-sm md:p-8">
+          <div className="hover-line h-full py-8">
             <GraduationCap className="mb-4 text-amber-500" size={22} aria-hidden />
             <h3 className="mb-1 text-lg font-semibold text-white">{education.degree}</h3>
             <p className="mb-1 text-sm text-zinc-300">{education.school}</p>
@@ -35,12 +35,12 @@ export function BackgroundSection() {
         </Reveal>
 
         <Reveal delay={0.1} className="h-full">
-          <div className="h-full rounded-2xl border border-white/10 bg-zinc-900/40 p-6 backdrop-blur-sm md:p-8">
+          <div className="hover-line h-full py-8">
             <Award className="mb-4 text-teal-400" size={22} aria-hidden />
             <h3 className="mb-6 text-lg font-semibold text-white">Certifications</h3>
             <ul className="space-y-5">
               {certifications.map((cert) => (
-                <li key={cert.name} className="border-l border-white/10 pl-4">
+                <li key={cert.name} className="border-l border-transparent pl-4 transition-colors duration-500 hover:border-teal-400/70">
                   <p className="text-sm font-medium text-zinc-200">{cert.name}</p>
                   <p className="font-mono-tech text-[11px] text-teal-400">{cert.issuer}</p>
                 </li>

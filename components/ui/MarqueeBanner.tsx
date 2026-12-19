@@ -16,7 +16,7 @@ export function MarqueeBanner({ items, speed = 35 }: MarqueeBannerProps) {
 
   return (
     <div
-      className="relative my-20 w-full overflow-hidden border-y border-white/10 bg-white/[0.02] py-5"
+      className="relative my-20 w-full overflow-hidden py-5"
       aria-label={items.join(", ")}
       role="marquee"
     >

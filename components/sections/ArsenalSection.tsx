@@ -40,12 +40,9 @@ function TechTile({ tech, active, onSelect }: { tech: Tech; active: boolean; onS
         onFocus={onSelect}
         aria-pressed={active}
         className={cn(
-          "group relative flex h-full w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border px-3 py-5 text-center transition-all duration-300",
-          active
-            ? "-translate-y-1 bg-white/[0.06]"
-            : "border-white/10 bg-zinc-900/40 hover:-translate-y-1 hover:border-white/25",
+          "hover-line group flex h-full w-full flex-col items-center justify-center gap-3 overflow-hidden px-3 py-5 text-center transition-all duration-300",
+          active ? "-translate-y-1" : "hover:-translate-y-1",
         )}
-        style={active ? { borderColor: `${color}99`, boxShadow: `0 10px 30px -10px ${color}` } : undefined}
       >
         <span
           aria-hidden
@@ -80,7 +77,7 @@ function DetailPanel({ tech }: { tech: Tech }) {
   const used = projectsUsing(tech.name);
 
   return (
-    <div className="relative h-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 p-6 backdrop-blur-sm">
+    <div className="relative h-full overflow-hidden pt-6 lg:pl-8 lg:pt-0">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-3xl transition-colors duration-500"
@@ -98,7 +95,7 @@ function DetailPanel({ tech }: { tech: Tech }) {
         >
           <div className="mb-5 flex items-center gap-4">
             <span
-              className="grid h-14 w-14 place-items-center rounded-xl border border-white/10 bg-black/40"
+              className="grid h-14 w-14 place-items-center"
               style={{ color }}
             >
               <Icon size={28} aria-hidden />
@@ -114,13 +111,13 @@ function DetailPanel({ tech }: { tech: Tech }) {
           </p>
 
           {used.length > 0 ? (
-            <ul className="space-y-2">
+            <ul className="space-y-1">
               {used.map((p) => (
                 <li key={p.name}>
                   <a
-                    href={p.repo ?? "#work"}
-                    {...(p.repo && { target: "_blank", rel: "noopener noreferrer" })}
-                    className="group/link flex items-center justify-between gap-3 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2.5 transition-colors hover:border-white/20 hover:bg-white/[0.05]"
+                    href={p.live ?? p.repo ?? "#work"}
+                    {...((p.live ?? p.repo) && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="hover-line group/link flex items-center justify-between gap-3 py-3 transition-colors"
                   >
                     <span>
                       <span className="block text-sm text-white">{p.name}</span>
@@ -161,7 +158,7 @@ export function ArsenalSection() {
   };
 
   return (
-    <section id="arsenal" className="w-full border-t border-white/10 py-24 md:py-32">
+    <section id="arsenal" className="w-full py-24 md:py-32">
       <SectionHeading
         index="03"
         label="Arsenal"
@@ -174,7 +171,7 @@ export function ArsenalSection() {
         <div
           role="tablist"
           aria-label="Filter technologies"
-          className="flex max-w-full flex-wrap justify-center gap-1 rounded-2xl border border-white/10 bg-zinc-900/60 p-1 backdrop-blur-sm sm:rounded-full"
+          className="flex max-w-full flex-wrap justify-center gap-1 p-1"
         >
           {categories.map((c) => (
             <button
@@ -202,7 +199,7 @@ export function ArsenalSection() {
       </Reveal>
 
       <Reveal delay={0.1}>
-        <div className="grid gap-4 text-left lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid gap-8 text-left lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="lg:order-2">
             <div className="lg:sticky lg:top-24">
               <DetailPanel tech={selected} />
@@ -210,7 +207,7 @@ export function ArsenalSection() {
           </div>
 
           <div className="lg:order-1">
-            <motion.ul layout className="grid grid-cols-3 gap-3 sm:grid-cols-4 xl:grid-cols-5">
+            <motion.ul layout className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-5">
               <AnimatePresence mode="popLayout" initial={false}>
                 {visible.map((tech) => (
                   <TechTile

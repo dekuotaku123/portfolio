@@ -28,7 +28,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="w-full border-t border-white/10 py-24 md:py-32">
+    <section id="contact" className="w-full py-24 md:py-32">
       <SectionHeading
         index="05"
         label="Contact"
@@ -38,7 +38,7 @@ export function ContactSection() {
       />
 
       <Reveal className="mx-auto max-w-2xl">
-        <div className="mb-4 flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-zinc-900/40 p-6 backdrop-blur-sm sm:flex-row sm:justify-between md:p-8">
+        <div className="hover-line flex flex-col items-center gap-4 py-8 sm:flex-row sm:justify-between">
           <div className="flex items-center gap-4 text-left">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal-400/10 text-teal-400">
               <Mail size={18} aria-hidden />
@@ -64,7 +64,7 @@ export function ContactSection() {
         </div>
       </Reveal>
 
-      <ul className="mx-auto grid max-w-2xl gap-4 sm:grid-cols-3">
+      <ul className="mx-auto grid max-w-2xl gap-2 sm:grid-cols-3 sm:gap-4">
         {channels.map(({ icon: Icon, label, value, href }, i) => {
           const external = href.startsWith("http");
           return (
@@ -72,7 +72,7 @@ export function ContactSection() {
               <a
                 href={href}
                 {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                className="group flex h-full flex-col gap-3 rounded-2xl border border-white/10 bg-zinc-900/40 p-5 text-left backdrop-blur-sm transition-colors hover:border-teal-400/50"
+                className="hover-line group flex h-full flex-col gap-3 py-6 text-left transition-colors sm:px-3"
               >
                 <span className="flex items-center justify-between text-zinc-400">
                   <Icon size={16} className="text-teal-400" aria-hidden />

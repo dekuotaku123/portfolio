@@ -8,7 +8,7 @@ export const profile = {
   role: "Software Engineer & Systems Architect",
   tagline: "Building tools that read, learn from, and test other people's code.",
   summary:
-    "Local-first AI agents for incident investigation and migration safety, codebase dependency graphs, fine-tuned review models and autonomous browser testing.",
+    "Local-first AI agents for incident investigation and migration safety, codebase dependency graphs, compliance auditing and autonomous browser testing.",
   location: "Kolkata, India",
   availability: "Open to internships & SWE roles",
   email: "srm.deku.ug@gmail.com",
@@ -45,6 +45,10 @@ export type Project = {
   highlights: string[];
   stack: string[];
   repo?: string;
+  /** Deployed demo; when set, the project's title and screenshot open it instead of GitHub. */
+  live?: string;
+  /** Screenshot served from /public. */
+  image?: string;
 };
 
 const gh = (repo: string) => `${profile.github.url}/${repo}`;
@@ -75,6 +79,7 @@ export const projects: Project[] = [
       "TypeScript",
     ],
     repo: gh("opslens"),
+    image: "/projects/opslens.png",
   },
   {
     name: "SchemaSentinel",
@@ -89,6 +94,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "PostgreSQL", "SQLGlot", "LangGraph", "Ollama", "Docker", "React", "TypeScript"],
     repo: gh("schemasentinel"),
+    image: "/projects/schemasentinel.png",
   },
   {
     name: "CodeImpact-Graph",
@@ -102,6 +108,8 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "FastAPI", "React", "React Flow", "Dagre", "Ollama"],
     repo: gh("CodeImpact-Graph"),
+    live: "https://codeimpact-b71u.onrender.com",
+    image: "/projects/codeimpact-graph.png",
   },
   {
     name: "AI Testing Automation Agent",
@@ -115,18 +123,23 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Browserbase", "Stripe"],
     repo: gh("AI-Testing-Automation-Agent"),
+    live: "https://ai-testing-agent-iota.vercel.app",
+    image: "/projects/ai-testing-agent.png",
   },
   {
-    name: "Style-Aligned Code Review Assistant",
-    kicker: "LLM fine-tuning",
+    name: "AutoAudit.AI",
+    kicker: "Compliance auditing",
     summary:
-      "A small code-review model fine-tuned to enforce a team's style guide, aligned on tone and quantised for fast local inference.",
+      "Scans a code repository, maps every finding to SOC 2, HIPAA and ISO 27001 controls, and produces evidence an auditor can check.",
     highlights: [
-      "Fine-tuned Qwen-4B with QLoRA and Unsloth to enforce style guides during review.",
-      "Direct Preference Optimization on 1,500 preference triplets to align feedback tone.",
-      "Quantised to 4-bit GGUF for low-latency local deployment.",
+      "Gitleaks, Semgrep, Bandit, Python AST rules, OSV.dev advisories and IaC checks, with every finding tied to a file, a line and the scanners that agreed.",
+      "Maps findings across 200 controls in three frameworks, assessing each as a potential gap, evidence of implementation or needing human review.",
+      "Optional Gemini analysis over a pgvector index of redacted code; LLM claims are kept only when their citations check out.",
+      "Secrets are redacted before anything is stored or sent; audits run as a 12-stage Celery DAG, with a CLI and a GitHub Action.",
     ],
-    stack: ["Qwen", "QLoRA", "DPO", "Unsloth", "PyTorch"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "Gemini", "React", "TypeScript", "Docker"],
+    repo: gh("autoaudit-ai"),
+    image: "/projects/autoaudit-ai.png",
   },
 ];
 
